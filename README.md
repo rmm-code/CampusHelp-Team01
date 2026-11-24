@@ -16,14 +16,14 @@ This repository holds the project management work for planning and demonstrating
 
 ## Milestones
 
-The project runs for 10 working days, from **Tue 24 Nov 2026** to **Mon 7 Dec 2026** (weekends excluded).
+The project runs for 6 working days, from **Tue 17 Nov 2026** to **Tue 24 Nov 2026** (weekends excluded).
 
 | Milestone | Due (working day) | Deliverables | Issues |
 |---|---|---|---|
-| [M1 - Project Initiation](https://github.com/rmm-code/CampusHelp-Team01/milestone/1) | Wed 25 Nov 2026 (Day 2) | Project charter, requirements, stakeholders, initial WBS | T01, T02, T03 |
-| [M2 - Project Planning](https://github.com/rmm-code/CampusHelp-Team01/milestone/2) | Fri 27 Nov 2026 (Day 4) | Schedule, resource estimates, risk register, mockups, quality plan | T04, T05, T06 |
-| [M3 - Project Execution](https://github.com/rmm-code/CampusHelp-Team01/milestone/3) | Wed 2 Dec 2026 (Day 7) | Student request screen, admin dashboard, prototype demo, test cases | T07, T08, T09 |
-| [M4 - Monitoring and Closure](https://github.com/rmm-code/CampusHelp-Team01/milestone/4) | Mon 7 Dec 2026 (Day 10) | Change request, verification report, final status, consolidated submission | T10, T11, T12 |
+| [M1 - Project Initiation](https://github.com/rmm-code/CampusHelp-Team01/milestone/1) | Wed 18 Nov 2026 (Day 2) | Project charter, requirements, stakeholders, initial WBS | T01, T02, T03 |
+| [M2 - Project Planning](https://github.com/rmm-code/CampusHelp-Team01/milestone/2) | Fri 20 Nov 2026 (Day 4) | Schedule, resource estimates, risk register, mockups, quality plan | T04, T05, T06 |
+| [M3 - Project Execution](https://github.com/rmm-code/CampusHelp-Team01/milestone/3) | Mon 23 Nov 2026 (Day 5) | Student request screen, admin dashboard, prototype demo, test cases | T07, T08, T09 |
+| [M4 - Monitoring and Closure](https://github.com/rmm-code/CampusHelp-Team01/milestone/4) | Tue 24 Nov 2026 (Day 6) | Change request, verification report, final status, consolidated submission | T10, T11, T12 |
 
 ## Repository layout
 
