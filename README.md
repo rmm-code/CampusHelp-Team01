@@ -42,4 +42,4 @@ Download the repository (Code → Download ZIP), then open `prototype/student-re
 ## Links
 
 - [Issues](https://github.com/rmm-code/CampusHelp-Team01/issues) · [Milestones](https://github.com/rmm-code/CampusHelp-Team01/milestones) · [Pull requests](https://github.com/rmm-code/CampusHelp-Team01/pulls)
-- Project board: _link added once the board is created_
+- Project board: [CampusHelp Project Management - Team01](https://github.com/users/rmm-code/projects/1) (Board, Table and Roadmap views)
