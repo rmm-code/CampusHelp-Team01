@@ -105,7 +105,7 @@ Milestone M4 stays at 75% after this report is merged, because CR-01 is open. It
 
 ## 8. Addendum A – status on Sun 29 Nov 2026
 
-Added by Student A (@rmm-code), Project Manager, at 00:35 on Sun 29 Nov 2026. Sections 1–7 describe the repository at 22:00 on Sat 28 Nov and are unchanged. The PDF has the same addendum on pages A1–A4, after page 27; its cover now shows Student A's student ID, with the name surname first as in `README.md`.
+Added by Student A (@rmm-code), Project Manager, at 00:50 on Sun 29 Nov 2026. Sections 1–7 describe the repository at 22:00 on Sat 28 Nov and are unchanged. The PDF has the same addendum on pages A1–A4, after page 27; its cover now shows Student A's student ID, with the name surname first as in `README.md`.
 
 | Item | Status now |
 |---|---|
@@ -114,7 +114,7 @@ Added by Student A (@rmm-code), Project Manager, at 00:35 on Sun 29 Nov 2026. Se
 | Student A progress updates | Three: #1, #10 and #4 |
 | Peer reviews by Student A | Post-merge review comments on #15, #17, #21, #23 and #24 (29 Nov); review of this report in #26 |
 | Independent test run | Repeated by Student A on 29 Nov: 6 of 6 passed, no defects |
-| Roadmap | A Roadmap layout ("View 4") uses Start Date and Due Date; screenshot in the PDF addendum |
+| Roadmap | The Roadmap view now uses Start Date and Due Date and shows all twelve tasks; screenshot in the PDF addendum |
 | Board dates | T01 due date corrected to 18 Nov and T10 to 24 Nov, matching `docs/schedule.md` |
 | Actual Hours | T01: 5 h, entered from memory on 29 Nov; not tracked during the project. Other tasks: not recorded |
 | Repository | Public |
