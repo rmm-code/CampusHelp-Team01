@@ -4,7 +4,7 @@
 |---|---|
 | Document | Change request evaluation and decision record (task T10, issue #10) |
 | Change request ID | CR-01 |
-| Version | 1.1 – updated 28 Nov 2026 for the two-member team; submitted for decision |
+| Version | 1.2 – 28 Nov 2026: final decision recorded by the Project Manager (Defer) |
 | Task owner | Student A – Project Manager |
 | Prepared by | Student B (@gagaci), on behalf of the task owner |
 | Date raised | Day 6 of the project (introduced by the lecturer as the simulated client) |
@@ -105,10 +105,10 @@ Deferring means: no change to the schedule, budget, requirements baseline or iss
 | Field | Entry |
 |---|---|
 | Recommended decision | Defer |
-| Final decision | *To be recorded by the Project Manager when this document is reviewed* |
+| Final decision | **Defer** to a follow-on phase, for the reasons in section 6 |
 | Decided by | Student A – Project Manager, for the simulated sponsor |
-| Decision date | *To be recorded* |
-| Baseline revision | None if deferred. If the Project Manager approves option B instead: budget becomes 48.5 h / 2,425,000 UZS, issues T02, T05, T07 and T09 are updated, and the M4 due date moves by one working day |
+| Decision date | Sat 28 Nov 2026 |
+| Baseline revision | None. The schedule, the budget (45 h, 2,250,000 UZS), the requirements baseline and issues T01–T12 stay as they are |
 | Communicated to | Team, in the change-request issue; sponsor, through the final report |
 
-No part of CR-01 is implemented before the final decision is recorded.
+CR-01 is not implemented in this project. Issue #18 stays open with the `change-request` label as the first item for a follow-on phase in which a server and an email service are in scope.

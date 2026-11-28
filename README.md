@@ -10,7 +10,7 @@ This repository holds the project management work for planning and demonstrating
 
 | Member | Full name | Student ID | GitHub username | Role | Main responsibilities |
 |---|---|---|---|---|---|
-| Student A | _to be filled_ | _to be filled_ | [@rmm-code](https://github.com/rmm-code) | Project Manager | Charter, schedule, milestones, progress monitoring, change control |
+| Student A | Rasulov Mardonjon | 4248241 | [@rmm-code](https://github.com/rmm-code) | Project Manager | Charter, schedule, milestones, progress monitoring, change control |
 | Student B | Bayramov Khabibulloh | 4255085 | [@gagaci](https://github.com/gagaci) | Business Analyst & Designer | Requirements, stakeholder analysis, wireframes, prototype, final report |
 | Student C | Role vacant | – | – | Quality & Risk Coordinator | Tasks T03, T06, T09 and T11 reassigned to Student B |
 
