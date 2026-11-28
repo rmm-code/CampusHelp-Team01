@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusHelp – Administrator dashboard (prototype)</title>
+<!--
+  CampusHelp clickable prototype – administrator dashboard (task T08, issue #8)
+  Screen: S4 in docs/wireframes.md
+  Requirements: FR-12 to FR-16 and FR-18 to FR-20 in docs/requirements.md
+
+  SIMULATED: there is no login, no server and no email. Requests are read from and
+  written to this browser's localStorage under the key "campushelp.requests", the same
+  key used by prototype/student-request.html. Open both pages in the same browser.
+  The staff list is fixed sample data (assumption A3).
+-->
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#cfd6df; --bg:#f4f6f9; --card:#fff;
+          --brand:#1f4e8c; --brand-dark:#173b6b; --ok:#1b6e3c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.45; }
+  header { background:var(--brand); color:#fff; padding:14px 20px; display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; justify-content:space-between; }
+  header h1 { font-size:1.25rem; margin:0; }
+  header a { color:#fff; font-size:.9rem; }
+  .banner { background:#fff8d6; border-bottom:1px solid #e3cf6a; color:#5c4b00; padding:8px 20px; font-size:.875rem; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px 40px; }
+  h2 { margin:0 0 14px; font-size:1.4rem; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-left:6px solid; border-radius:10px; padding:14px 18px; }
+  .tile span { color:var(--muted); font-size:.9rem; display:block; }
+  .tile strong { font-size:2rem; }
+  .tile.open { border-left-color:#c98a00; } .tile.prog { border-left-color:var(--brand); } .tile.done { border-left-color:var(--ok); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .filters { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; margin-bottom:14px; }
+  .filters label { display:block; font-weight:600; font-size:.9rem; margin-bottom:4px; }
+  select { padding:8px 10px; border:1px solid #8a94a3; border-radius:6px; font:inherit; background:#fff; color:var(--ink); max-width:100%; }
+  .filters .count { margin-left:auto; color:var(--muted); font-size:.9rem; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:860px; font-size:.92rem; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#e9eef5; font-size:.85rem; white-space:nowrap; }
+  td.desc { max-width:240px; overflow-wrap:anywhere; color:var(--muted); }
+  .pill { font-size:.8rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid; white-space:nowrap; display:inline-block; }
+  .pill.Open { color:#8a5300; background:#fff3dc; }
+  .pill.InProgress { color:#1f4e8c; background:#e4eefc; }
+  .pill.Completed { color:var(--ok); background:#dff3e6; }
+  .btn { border:1px solid var(--brand); background:var(--brand); color:#fff; border-radius:6px; padding:7px 12px; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:var(--brand-dark); }
+  .btn.secondary { background:#fff; color:var(--brand); }
+  .btn:focus-visible, select:focus { outline:3px solid #8fb6ee; outline-offset:1px; }
+  .hint { color:var(--muted); font-size:.85rem; }
+  .empty { text-align:center; padding:30px 10px; color:var(--muted); }
+  .tools { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:0 16px 30px; }
+  @media (max-width:560px) { .tiles { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CampusHelp · Administrator</h1>
+  <a href="student-request.html">Open the student screen</a>
+</header>
+<div class="banner"><strong>Prototype.</strong> No login. Requests are read from this browser's storage, shared with the student screen. The staff list is sample data. No email is sent.</div>
+
+<main>
+  <h2>Request dashboard</h2>
+
+  <!-- FR-18, FR-19: counts by status -->
+  <section class="tiles" aria-label="Requests by status">
+    <div class="tile open"><span>Open</span><strong id="n-open">0</strong></div>
+    <div class="tile prog"><span>In Progress</span><strong id="n-prog">0</strong></div>
+    <div class="tile done"><span>Completed</span><strong id="n-done">0</strong></div>
+  </section>
+
+  <section class="card">
+    <!-- FR-20: filters -->
+    <div class="filters">
+      <div><label for="f-status">Filter by status</label>
+        <select id="f-status"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Completed</option></select></div>
+      <div><label for="f-category">Filter by category</label>
+        <select id="f-category"><option value="">All categories</option><option>IT Support</option><option>Classroom Maintenance</option><option>Library Assistance</option><option>Administrative Services</option></select></div>
+      <div class="count" id="shown" aria-live="polite"></div>
+    </div>
+
+    <!-- FR-12: list of all requests -->
+    <div class="scroll">
+      <table>
+        <thead><tr><th>ID</th><th>Student</th><th>Category</th><th>Priority</th><th>Description</th><th>Submitted</th><th>Status</th><th>Assignee</th><th>Action</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>No requests to show.</div>
+
+    <div class="tools">
+      <button type="button" class="btn secondary" id="add-sample">Add sample requests</button>
+      <span class="hint">Adds five example requests so the dashboard can be demonstrated without using the student screen first.</span>
+    </div>
+    <p class="hint">Start moves a request from Open to In Progress. Complete moves it from In Progress to Completed. A request must be assigned before it can be started. Completed requests cannot be reassigned.</p>
+  </section>
+</main>
+<footer>CampusHelp prototype · Team01 · administrator dashboard (T08). Simulated: storage in this browser only, no authentication, sample staff list.</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "campushelp.requests";
+  var memory = [];
+  // Sample staff per category (assumption A3)
+  var STAFF = {
+    "IT Support": ["Bobur Aliyev", "Dilnoza Yusupova"],
+    "Classroom Maintenance": ["Davron Yusupov", "Rustam Qodirov"],
+    "Library Assistance": ["Nigora Saidova"],
+    "Administrative Services": ["Kamola Umarova", "Sherzod Tursunov"]
+  };
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return memory; }
+  }
+  function save(list) {
+    memory = list;
+    try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* keep in memory */ }
+  }
+  function $(id) { return document.getElementById(id); }
+  function formatDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function cell(tr, text, cls) {
+    var td = document.createElement("td");
+    if (cls) td.className = cls;
+    if (text !== undefined) td.textContent = text;
+    tr.appendChild(td); return td;
+  }
+  function update(id, change) {
+    var list = load();
+    list.forEach(function (r) { if (r.id === id) change(r); });
+    save(list);
+    render();
+  }
+
+  function render() {
+    var list = load();
+    // FR-18: counts are always over all requests, not only the filtered ones
+    $("n-open").textContent = list.filter(function (r) { return r.status === "Open"; }).length;
+    $("n-prog").textContent = list.filter(function (r) { return r.status === "In Progress"; }).length;
+    $("n-done").textContent = list.filter(function (r) { return r.status === "Completed"; }).length;
+
+    var fs = $("f-status").value, fc = $("f-category").value;
+    var shown = list.filter(function (r) { return (!fs || r.status === fs) && (!fc || r.category === fc); });
+    shown.sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });   // newest first
+
+    var body = $("rows"); body.textContent = "";
+    shown.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-id", r.id);
+      cell(tr, r.id).style.fontWeight = "600";
+      cell(tr, r.fullName + " (" + r.studentId + ")");
+      cell(tr, r.category);
+      cell(tr, r.priority);
+      cell(tr, r.description, "desc");
+      cell(tr, formatDate(r.submittedAt));
+      var st = cell(tr);
+      var pill = document.createElement("span");
+      pill.className = "pill " + String(r.status).replace(/\s/g, ""); pill.textContent = r.status;
+      st.appendChild(pill);
+
+      // FR-13, FR-14: assign or reassign until Completed
+      var as = cell(tr);
+      if (r.status === "Completed") {
+        as.textContent = r.assignee || "–";
+      } else {
+        var sel = document.createElement("select");
+        sel.setAttribute("aria-label", "Assignee for " + r.id);
+        var none = document.createElement("option"); none.value = ""; none.textContent = "Select staff"; sel.appendChild(none);
+        var names = (STAFF[r.category] || []).slice();
+        if (r.assignee && names.indexOf(r.assignee) === -1) names.push(r.assignee);
+        names.forEach(function (n) { var o = document.createElement("option"); o.textContent = n; sel.appendChild(o); });
+        sel.value = r.assignee || "";
+        sel.addEventListener("change", function () { update(r.id, function (x) { x.assignee = sel.value; }); });
+        as.appendChild(sel);
+      }
+
+      // FR-16: Open -> In Progress -> Completed
+      var ac = cell(tr);
+      if (r.status === "Open") {
+        var b1 = document.createElement("button"); b1.type = "button"; b1.className = "btn"; b1.textContent = "Start";
+        if (!r.assignee) { b1.disabled = true; b1.title = "Assign a staff member first"; b1.style.opacity = ".5"; b1.style.cursor = "not-allowed"; }
+        b1.addEventListener("click", function () { update(r.id, function (x) { if (x.assignee) x.status = "In Progress"; }); });
+        ac.appendChild(b1);
+      } else if (r.status === "In Progress") {
+        var b2 = document.createElement("button"); b2.type = "button"; b2.className = "btn"; b2.textContent = "Complete";
+        b2.addEventListener("click", function () { update(r.id, function (x) { x.status = "Completed"; }); });
+        ac.appendChild(b2);
+      } else { ac.textContent = "–"; }
+      body.appendChild(tr);
+    });
+
+    $("empty").hidden = shown.length > 0;
+    $("empty").textContent = list.length === 0
+      ? "No requests yet. Submit one on the student screen or add sample requests."
+      : "No requests match the selected filters.";
+    $("shown").textContent = "Showing " + shown.length + " of " + list.length + " requests";
+  }
+
+  $("f-status").addEventListener("change", render);
+  $("f-category").addEventListener("change", render);
+
+  // Demonstration data, clearly labelled as samples
+  $("add-sample").addEventListener("click", function () {
+    var list = load(), max = 0;
+    list.forEach(function (r) { var m = /^CH-(\d+)$/.exec(r.id || ""); if (m) max = Math.max(max, parseInt(m[1], 10)); });
+    var now = Date.now(), H = 3600000;
+    var samples = [
+      ["U2110011", "Sample Student 1", "IT Support", "High", "Sample: projector in room B-204 does not turn on", "Open", ""],
+      ["U2110012", "Sample Student 2", "Classroom Maintenance", "Medium", "Sample: broken chair in room A-101", "In Progress", "Davron Yusupov"],
+      ["U2110013", "Sample Student 3", "Library Assistance", "Low", "Sample: cannot find a reserved book", "In Progress", "Nigora Saidova"],
+      ["U2110014", "Sample Student 4", "Administrative Services", "Medium", "Sample: need an enrolment certificate", "Completed", "Kamola Umarova"],
+      ["U2110015", "Sample Student 5", "IT Support", "High", "Sample: cannot connect to campus Wi-Fi", "Completed", "Bobur Aliyev"]
+    ];
+    samples.forEach(function (s, i) {
+      list.push({ id: "CH-" + String(max + i + 1).padStart(4, "0"), studentId: s[0], fullName: s[1], category: s[2], priority: s[3],
+                  description: s[4], submittedAt: new Date(now - (samples.length - i) * H).toISOString(), status: s[5], assignee: s[6] });
+    });
+    save(list); render();
+  });
+
+  // FR-19: refresh when the student screen (another tab) adds a request
+  window.addEventListener("storage", function (ev) { if (ev.key === KEY) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
