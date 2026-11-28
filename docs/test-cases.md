@@ -3,35 +3,34 @@
 | Item | Detail |
 |---|---|
 | Document | Test cases and execution results (task T09, issue #9) |
-| Version | 1.0 – first execution; one test case blocked |
-| Task owner | Student C – Quality & Risk Coordinator |
-| Prepared and executed by | Student B (@gagaci), on behalf of the task owner |
-| Execution date | Wed 25 Nov 2026 |
+| Version | 1.1 – all six test cases executed |
+| Task owner | Student B (@gagaci); reassigned from the vacant Student C role |
+| Prepared and executed by | Student B (@gagaci) |
+| Execution dates | TC-01 to TC-05: Wed 25 Nov 2026. TC-06: Sat 28 Nov 2026 |
 | Related documents | `docs/requirements.md` (T02), `docs/wireframes.md` (T05), `docs/risk-register.md` (quality plan) |
 
 ## 1. What was tested
 
 | Item | Detail |
 |---|---|
-| Test object | `prototype/student-request.html` from branch `student-b-prototype` (Pull Request #17) |
-| Not available | `prototype/admin-dashboard.html` (T08) does not exist yet, so TC-06 could not be executed |
-| Environment | Chromium 158, desktop window 1280 × 900; file opened locally; browser storage empty at the start of each test |
+| Test objects | `prototype/student-request.html` (Pull Request #17) and `prototype/admin-dashboard.html` (T08) |
+| Environment | Chromium 158, desktop window 1280 × 900; files opened locally from one folder; browser storage empty at the start of each test |
 | Method | The steps below were run with a browser automation script (Playwright) and the results read from the page and from browser storage |
 
-**Simulated functionality.** The prototype has no server, no login and sends no email. Requests are stored in the browser's local storage under the key `campushelp.requests`. A status change by an administrator cannot be made through a screen until T08 is delivered; in TC-05 it was simulated by editing the stored request directly.
+**Simulated functionality.** The prototype has no server, no login and sends no email. Requests are stored in the browser's local storage under the key `campushelp.requests`. The staff list on the dashboard is fixed sample data. In TC-05 step 5, run before the dashboard existed, the status change was simulated by editing the stored request directly; TC-06 step 5 repeats that check through the dashboard.
 
-**Independence.** The tests were run by the author of the prototype. The quality plan assigns testing to Student C, who should repeat the run before final verification (T11).
+**Independence.** The tests were run by the author of both prototype pages, because the tester role (Student C) is vacant. This is a limitation: Student A should repeat the run when reviewing this document.
 
 ## 2. Summary
 
 | Result | Count | Test cases |
 |---|---|---|
-| Pass | 5 | TC-01, TC-02, TC-03, TC-04, TC-05 |
+| Pass | 6 | TC-01, TC-02, TC-03, TC-04, TC-05, TC-06 |
 | Fail | 0 | – |
-| Blocked | 1 | TC-06 |
+| Blocked | 0 | – |
 | **Total** | **6** | |
 
-No defects were found in the student screens. Success criterion SC3 (every High-priority test case passes or has a logged defect) is not yet met, because TC-06 is High priority and blocked.
+No defects were found. Success criterion SC3 (at least six test cases executed; every High-priority test case passes or has a logged defect) is met, subject to the independence limitation in section 1.
 
 ## 3. Test cases
 
@@ -115,24 +114,30 @@ No defects were found in the student screens. Success criterion SC3 (every High-
 | 5 | *Simulated:* change CH-0001 in browser storage to status Completed, assignee N. Saidova; track CH-0001 again | The new status and assignee are shown | Status: Completed; Assigned to: N. Saidova; all three progress steps marked done |
 | 6 | Reload the page and track CH-0002 | The request is still there | CH-0002 shown with status Open |
 
-**Status: Pass.** Step 5 used a simulated status change. It must be repeated through the administrator dashboard when T08 is delivered.
+**Status: Pass.** Step 5 used a simulated status change; the same check was repeated through the dashboard in TC-06 step 5.
 
 ### TC-06 – Administrator dashboard information
 
 | | |
 |---|---|
 | Priority | High |
-| Requirements | FR-12, FR-13, FR-16, FR-18, FR-19 |
-| Precondition | `prototype/admin-dashboard.html` available; at least three requests submitted from the student screen |
+| Requirements | FR-12, FR-13, FR-14, FR-16, FR-17, FR-18, FR-19, FR-20 |
+| Precondition | Empty browser storage. Three requests submitted on the student screen: CH-0001 (IT Support, High), CH-0002 (Library Assistance, Low), CH-0003 (Classroom Maintenance, Medium). Dashboard opened in a second tab of the same browser |
 
 | Step | Action | Expected result | Actual result |
 |---|---|---|---|
-| 1 | Open the dashboard | A list of all requests with ID, student, category, priority, status and assignee; counts of Open, In Progress and Completed that match the list | Not executed |
-| 2 | Assign an Open request to a staff member | The assignee is shown in the list | Not executed |
-| 3 | Move the request to In Progress, then to Completed | The status changes and the three counts update each time | Not executed |
-| 4 | Track the same request on the student screen | The student sees the new status and assignee | Not executed |
+| 1 | Open the dashboard | All three requests listed with ID, student, category, priority, status and assignee; counts match the list | Three rows with ID, student name and ID, category, priority, description, submission time, status Open and no assignee. Counts: Open 3, In Progress 0, Completed 0 |
+| 2 | Try to start CH-0001 before assigning it | Not possible | Start button disabled |
+| 3 | Assign CH-0001 to Bobur Aliyev | Assignee shown; staff offered belong to the request's category | List offered Bobur Aliyev and Dilnoza Yusupova (IT Support); Bobur Aliyev shown as assignee; Start enabled |
+| 4 | Click **Start** on CH-0001; then change the assignee to Dilnoza Yusupova | Status In Progress; counts update; reassignment allowed | Status In Progress. Counts: 2 / 1 / 0. Assignee changed to Dilnoza Yusupova |
+| 5 | On the student screen, track CH-0001 | Student sees the new status and assignee | Status: In Progress; Assigned to: Dilnoza Yusupova |
+| 6 | Click **Complete** on CH-0001 | Status Completed; counts update; no further action or reassignment | Status Completed. Counts: 2 / 0 / 1. Assignee shown as text, no list; Action shows "–". The student tracking view changed to Completed without a reload |
+| 7 | Submit a fourth request on the student screen | It appears on the dashboard and the Open count rises | Four rows; counts 3 / 0 / 1, without reloading the dashboard |
+| 8 | Filter by status Open; then also by category Library Assistance; then status Completed with Library Assistance | List narrows; counts stay for all requests; a message when nothing matches | "Showing 3 of 4 requests" (CH-0004, CH-0003, CH-0002); then "Showing 1 of 4 requests" (CH-0002); then "No requests match the selected filters." Counts unchanged at 3 / 0 / 1 |
 
-**Status: Blocked.** The administrator dashboard prototype (T08, issue #8) has not been delivered.
+**Status: Pass**
+
+Observation, not a defect: the dashboard requires an assignee before a request can be started. The requirements do not state this rule; it follows the wireframe note for S4 and is recorded here so it can be added to the requirements if the project continues.
 
 ## 4. Requirement coverage
 
@@ -143,9 +148,8 @@ No defects were found in the student screens. Success criterion SC3 (every High-
 | FR-06, FR-07, FR-08 | TC-02, TC-03 | Pass |
 | FR-10, FR-11 | TC-05 | Pass |
 | FR-15 | TC-04 | Pass |
-| FR-17 | TC-05 | Pass with a simulated status change |
-| FR-12, FR-13, FR-16, FR-18, FR-19 | TC-06 | Blocked |
-| FR-14, FR-20 (could have) | None | Not tested |
+| FR-17 | TC-05, TC-06 | Pass |
+| FR-12, FR-13, FR-14, FR-16, FR-18, FR-19, FR-20 | TC-06 | Pass |
 
 ## 5. Defects
 
@@ -153,5 +157,4 @@ None logged.
 
 ## 6. Open actions
 
-1. Execute TC-06 and repeat TC-05 step 5 when T08 is merged.
-2. Student C to repeat the full run independently before T11.
+1. Student A to repeat the run independently when reviewing this document.
