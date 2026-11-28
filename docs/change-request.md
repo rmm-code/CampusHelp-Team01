@@ -4,7 +4,7 @@
 |---|---|
 | Document | Change request evaluation and decision record (task T10, issue #10) |
 | Change request ID | CR-01 |
-| Version | 1.0 – submitted for decision |
+| Version | 1.1 – updated 28 Nov 2026 for the two-member team; submitted for decision |
 | Task owner | Student A – Project Manager |
 | Prepared by | Student B (@gagaci), on behalf of the task owner |
 | Date raised | Day 6 of the project (introduced by the lecturer as the simulated client) |
@@ -49,9 +49,9 @@ The brief gives a provisional estimate of 3 hours. Breaking the work down gives 
 | Add requirements: email field, email format validation, acknowledgment content; update traceability | T02 | B | 0.5 h |
 | Update wireframes S1 and S2 | T05 | B | 0.5 h |
 | Update the student prototype: field, validation, simulated acknowledgment preview | T07 | B | 1.0 h |
-| Add and execute two test cases (email validation, acknowledgment shown) | T09 | C | 0.5 h |
+| Add and execute two test cases (email validation, acknowledgment shown) | T09 | B | 0.5 h |
 | Update schedule, budget and Project board; re-review of three Pull Requests | T04 | A | 0.5 h |
-| Re-verification and report update | T11, T12 | C, B | 0.5 h |
+| Re-verification and report update | T11, T12 | B | 0.5 h |
 | **Total** | | | **3.5 h** |
 
 | | Baseline | With CR-01 | Change |
@@ -75,7 +75,7 @@ The total stays inside the +10% limit of success criterion SC5 (49.5 h), but it 
 
 ### Schedule
 
-All rework sits on the critical path (T02 → T05 → T07 → T09 → T11 → T12). On 25 Nov every milestone was already overdue and the recovery schedule in `docs/schedule.md` has one day of buffer. Adding 3.5 hours of critical-path work would use most of that buffer.
+All rework sits on the critical path (T02 → T05 → T07 → T09 → T11 → T12). Every milestone is already overdue and the recovery schedule in `docs/schedule.md` has no buffer left. Adding 3.5 hours of critical-path work would move the submission past the extended deadline.
 
 ### Risks
 
@@ -83,7 +83,7 @@ All rework sits on the critical path (T02 → T05 → T07 → T09 → T11 → T1
 |---|---|
 | R6 Schedule has no buffer | Increases: more critical-path work in a schedule that is already late |
 | R5 Prototype defects found late | Increases: new code after the first test run, with less time to retest |
-| R1 Member not contributing | Increases exposure: most of the rework falls on one member |
+| R1 Member not contributing | Increases exposure: with two active members, 3 of the 3.5 hours fall on one member |
 | New: expectation gap | The sponsor asked for a real email. A simulated message may not be what they expect, so approving option B could still leave the request unsatisfied |
 
 ### Benefit
