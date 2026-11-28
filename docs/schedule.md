@@ -3,13 +3,15 @@
 | Item | Detail |
 |---|---|
 | Document | Schedule, dependencies and budget (task T04, issue #4) |
-| Version | 1.0 – submitted for review |
+| Version | 1.1 – updated 28 Nov 2026 for the two-member team and current status |
 | Task owner | Student A – Project Manager |
 | Prepared by | Student B (@gagaci), on behalf of the task owner |
 | Date | Wed 25 Nov 2026 |
 | Related documents | `docs/project-charter.md` (T01), `docs/wbs.md` (T03) |
 
 ## 1. Baseline schedule
+
+The baseline below is the original three-member plan. The team now has two active members; the Student C role is vacant and its tasks (T03, T06, T09, T11) are reassigned to Student B. See section 4 for the effect on the budget split.
 
 The baseline is the plan recorded in the GitHub milestones, issues and Project board: 6 working days, Tue 17 Nov to Tue 24 Nov 2026, weekends excluded. Start dates are the Start Date values on the Project board; finish dates are the milestone due dates.
 
@@ -97,8 +99,10 @@ Rate: 50,000 UZS per person-hour (simulated planning cost, not an actual payment
 |---|---|---|---|
 | Student A | T01 (4 h), T04 (4 h), T08 (4 h), T10 (3 h) | 15 h | 750,000 |
 | Student B | T02 (4 h), T05 (4 h), T07 (4 h), T12 (3 h) | 15 h | 750,000 |
-| Student C | T03 (4 h), T06 (4 h), T09 (4 h), T11 (3 h) | 15 h | 750,000 |
+| Student C (vacant) | T03 (4 h), T06 (4 h), T09 (4 h), T11 (3 h) | 15 h | 750,000 |
 | **Total** | 12 tasks | **45 h** | **2,250,000** |
+
+After the reassignment of Student C's tasks, the planned split is Student A 15 h (750,000 UZS) and Student B 30 h (1,500,000 UZS). The total is unchanged.
 
 ### By milestone (cumulative planned value)
 
@@ -113,37 +117,40 @@ Rate: 50,000 UZS per person-hour (simulated planning cost, not an actual payment
 
 Success criterion SC5 in the charter allows actual effort up to +10% of the baseline: 49.5 h, or 2,475,000 UZS, excluding approved change requests. Actual hours are recorded in the Actual Hours field on the Project board.
 
-## 5. Schedule status on Wed 25 Nov 2026
+## 5. Schedule status on Sat 28 Nov 2026
 
-The baseline was not met. On the day after the planned end date, 1 of 12 issues is closed and all four milestones are overdue.
+The baseline was not met. Four days after the planned end date, 1 of 12 issues is closed and all four milestones are overdue. Every task now has a deliverable; eleven are waiting for review and merge.
 
-| Task | Baseline finish | State on 25 Nov | Variance |
+| Task | Baseline finish | State on 28 Nov | Variance (working days) |
 |---|---|---|---|
-| T01 | 18 Nov | In review (PR #13) | 5 working days late |
-| T02 | 18 Nov | Closed 25 Nov (PR #15) | 5 working days late |
-| T03 | 18 Nov | In review | 5 working days late |
-| T04 | 20 Nov | In review | 3 working days late |
-| T05 | 20 Nov | In review (PR #16) | 3 working days late |
-| T06 | 20 Nov | In review | 3 working days late |
-| T07 | 23 Nov | In review (PR #17) | 2 working days late |
-| T08 | 23 Nov | Not started | 2 working days late |
-| T09 | 23 Nov | Partly executed; dashboard test blocked by T08 | 2 working days late |
-| T10 | 24 Nov | In review | 1 working day late |
-| T11 | 24 Nov | Not started | 1 working day late |
-| T12 | 24 Nov | Draft in progress | 1 working day late |
+| T01 | 18 Nov | In review (PR #13, approved) | 7 late |
+| T02 | 18 Nov | Closed 25 Nov (PR #15) | 5 late |
+| T03 | 18 Nov | In review (PR #19) | 7 late |
+| T04 | 20 Nov | In review (PR #20) | 5 late |
+| T05 | 20 Nov | In review (PR #16) | 5 late |
+| T06 | 20 Nov | In review (PR #21) | 5 late |
+| T07 | 23 Nov | In review (PR #17) | 4 late |
+| T08 | 23 Nov | Submitted 28 Nov, in review | 4 late |
+| T09 | 23 Nov | 6 of 6 test cases executed 28 Nov, in review (PR #23) | 4 late |
+| T10 | 24 Nov | In review (PR #22); decision not recorded | 3 late |
+| T11 | 24 Nov | Verification report submitted 28 Nov, in review | 3 late |
+| T12 | 24 Nov | Final report in preparation | 3 late |
 
-## 6. Proposed recovery schedule
+Working days are counted Monday to Friday; work done on Sat 28 Nov is counted against Fri 27 Nov.
 
-This section is a proposal. It assumes the submission deadline is extended to Sun 29 Nov 2026, which the lecturer has still to confirm, and it takes effect only when the Project Manager approves it in the review of this document. If it is approved, the milestone due dates on GitHub are changed to match and the change is noted in the next status checkpoint.
+## 6. Recovery schedule
 
-| Milestone | Baseline due | Proposed due | Work to finish |
-|---|---|---|---|
-| M1 – Project Initiation | 18 Nov | Thu 26 Nov | Review and merge T01, T03 |
-| M2 – Project Planning | 20 Nov | Thu 26 Nov | Review and merge T04, T05, T06 |
-| M3 – Project Execution | 23 Nov | Fri 27 Nov | Merge T07; build and merge T08; finish T09 including the dashboard test |
-| M4 – Monitoring and Closure | 24 Nov | Sat 28 Nov | Decide the change request (T10); final verification (T11); final report (T12) |
-| Submission | 24 Nov | Sun 29 Nov | One day of buffer before the extended deadline |
+The first recovery proposal (version 1.0 of this document, 25 Nov) set M1 and M2 for 26 Nov, M3 for 27 Nov and M4 for 28 Nov. It was not approved and those dates were also missed, because no pull request was reviewed or merged between 25 and 28 Nov.
 
-T08 is now the task most likely to delay the project: it has not started and three later tasks wait for it.
+Revised proposal, assuming the submission deadline is Sun 29 Nov 2026 as announced by the lecturer:
 
-Status checkpoints under this plan: Wed 25 Nov, Fri 27 Nov and Sat 28 Nov, posted in issue #14.
+| Step | When | Who |
+|---|---|---|
+| Review and merge the open pull requests for T01, T03 to T11 | Sat 28 Nov to Sun 29 Nov | Student A reviews Student B's work; Student B reviewed T01 |
+| Record the decision on change request CR-01 | Sun 29 Nov | Student A |
+| Close the issues whose work is merged; close milestones M1 to M4 | Sun 29 Nov | Student A or Student B |
+| Final status checkpoint; final report and PDF (T12) | Sun 29 Nov | Student B |
+
+There is no buffer left. The step most likely to fail is the review: Student B cannot approve their own pull requests, so the peer-review requirement depends on Student A.
+
+Status checkpoints: Wed 25 Nov, Sat 28 Nov and Sun 29 Nov, posted in issue #14.
