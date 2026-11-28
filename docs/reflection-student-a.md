@@ -10,7 +10,7 @@
 
 ## What I did
 
-I set up the project on GitHub: the repository, the labels, the four milestones, the twelve task issues and the Project board with its custom fields and its Board, Table and Roadmap views. I wrote the project charter (T01, #13), which Student B reviewed and approved. At closure I recorded the final decision on change request CR-01 (Defer, #27), closed milestones M1 to M3 and posted my progress updates.
+I set up the project on GitHub: the repository, the labels, the four milestones, the twelve task issues and the Project board with its custom fields and its Board, Table and Roadmap views. I wrote the project charter (T01, #13), which Student B reviewed and approved. At closure I recorded the final decision on change request CR-01 (Defer, #27), closed milestones M1 to M3, posted my progress updates, reviewed Student B's pull requests and repeated the test run.
 
 ## What went wrong
 
