@@ -105,7 +105,7 @@ Milestone M4 stays at 75% after this report is merged, because CR-01 is open. It
 
 ## 8. Addendum A – status on Sun 29 Nov 2026
 
-Added by Student A (@rmm-code), Project Manager, at 00:35 on Sun 29 Nov 2026. Sections 1–7 describe the repository at 22:00 on Sat 28 Nov and are unchanged. The PDF has the same addendum on pages A1–A4, after page 27; its cover now shows Student A's student ID.
+Added by Student A (@rmm-code), Project Manager, at 00:35 on Sun 29 Nov 2026. Sections 1–7 describe the repository at 22:00 on Sat 28 Nov and are unchanged. The PDF has the same addendum on pages A1–A4, after page 27; its cover now shows Student A's student ID, with the name surname first as in `README.md`.
 
 | Item | Status now |
 |---|---|
